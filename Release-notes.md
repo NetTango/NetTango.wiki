@@ -1,0 +1,73 @@
+The NetTango core library is published to the npm directory.  It's primary user-facing product is in the beta release of the NetTango Builder, that is included as [part of NetLogo Web](https://netlogoweb.org/ntango-build).  The notes here contain information on both the core library and the builder web application.
+
+Updates to NetTango core library and the NetTango Builder are published to [the NetLogo Web staging site](https://staging.netlogoweb.org/ntango-build) for testing before release.  If a production NetLogo Web release hasn't gone out with a new NetTango feature, you may still be able to use it (and test it) in the staging site.
+
+# NetTango Next (unreleased)
+
+- Save and restore extra definition properties that are given with the model JSON.
+
+# NetTango 0.11.2
+
+- *Docs*: Some README.md updates, copyright notice updates, remove out-of-date examples.
+- *Model*: Split the `required` property on blocks out into `required` and `placement`.  Before every `required` block was assumed to be a starter, not this no longer has to be the case.
+- *Model*: Remove the `children` property from blocks in favor of multiple `clauses`.  Now the number of clauses a block has is directly determined by the number of entries in the `clauses` property.
+- *Model*: Add a `quoteValues` property to the select attribute type to control if its values should be left bare in code (as with language-specific literal values like NetLogo's colors) or quoted.
+- *API*: Export a `NetTango.formatAttributeValue()` function that will get the same quoted code value the formatter would generate.
+- Improve the quoting of values that are inserting into code, leaving number and expression attribute values unquoted, quoting text attribute values, and "smart quoting" select attribute values depending on apparent type.
+
+# Builder (unreleased)
+
+- *Bugfix*: Properly set HTML element IDs on select attribute form elements to avoid duplicates.
+- Include NetTango 0.11.2.
+- Updates to make sure all attribute values are properly quoted in excecuted code and in the displayed code.
+
+# Builder (staging)
+
+- *Bugfix*: Avoid loading model dropdown in standalone/play mode.
+- *Bugfix*: Make sure to update undo/redo stacks when block changes occur in NetTango core.
+- *Bugfix*: Allow repeated upload of the same NetLogo model for a NetTango builder project.
+- *Bugfix*: Properly hide the NetLogo Code area in standalone pages.
+- *Bugfix*: Properly set HTML element IDs on some attribute form elements to avoid duplicates.
+- Add an export NetLogo model option to the *Files* menu.
+- Move the wolves and sheep sample model load to the *Files*.
+- Include procedures from NetTango in exported NetLogo models for easier offline editing.  Also, strip the included procedures on re-import to NetTango.
+- Increase the maximum settable workspace height.
+- Remove the darkening overlay when the option and block edit forms are active so colors from existing blocks can be chosen with a system color-picker.
+- Add a menu-item to duplicate blocks between workspaces.
+
+# NetTango 0.11.1 (staging)
+
+- *Bugfix*: Give proper display values for select attributes.
+- *Bugfix*: Properly handle converted expressions with non-string values.
+- Use the block text color as attribute background color for better readability with light colors.
+
+# NetTango 0.11.0
+
+- *Bugfix*: Set a proper height for top-drop fragment chains when blocks are dragging.
+- *Model*: Move the x/y position for each chain to the chain itself and out of the blocks entirely.
+- *Model*: Make the select attribute use a structure option class.
+- *Refactor*: Move all serialization/deserialization to JSON code to centralized locations.
+
+# NetTango 0.10.6
+
+- *Bugfix*: Make sure to allow only integers when loading older models.
+- Increase the size of the top/bottom block drop zones.
+
+# NetTango 0.10.5
+
+- *Model*: Standardize on integer values for block chain positions.
+- *Model*: Maintain the shown or hidden state of the properties list in a chain block with model save and load.
+- Use a touch-aware drag and drop library so blocks can be dragged and dropped.
+
+# Builder with NetLogo Web 2.7.1 release
+
+- *Bugfix*: Properly get project title for export.
+- Include NetTango 0.10.4
+- Undo and redo for NetTango operations.
+- Unify the NetTango file operations into a *Files* menu.
+- Add support for editing the block `note` field for code tips.
+
+# NetTango 0.10.4
+
+- *Model*: Add a `note` field for blocks to display along with the code tip hover.
+- Display a code tip hover on menu blocks in addition to program chain blocks.

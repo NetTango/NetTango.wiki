@@ -22,17 +22,16 @@ Updates to NetTango core library and the NetTango Builder are published to [the 
 ## NetTango 0.11.3 (staging)
 
 - *Model*: Save and restore extra definition properties that are given with the model JSON.
-- *API*: Swap the `placement` property to be string-based, update the exported values.  Also export the `quoteValues` options for the select attribute type.
+- *API*: Swap [the `placement` property to be string-based](https://github.com/NetTango/NetTango/blob/master/web/blocks/block.dart#L19-L23), update the exported `NetTango.blockPlacementOptions` values.  The number-based code was never released, so no need for a version manager update here.
+- *API*: Also export [the `quoteValues` options](https://github.com/NetTango/NetTango/blob/master/web/blocks/attributes/select-attribute.dart#L19-L23) for the select attribute type as `NetTango.selectQuoteOptions`.
 
 ## NetTango 0.11.2
 
 - *Docs*: Some README.md updates, copyright notice updates, remove out-of-date examples.
 - *Model*: Split the `required` property on blocks out into `required` and `placement`.  Before every `required` block was assumed to be a starter, this is no longer forced to be true.
-  - *API*: Export the possible placement as the `NetTango.???` property.
 - *Model*: Remove the `children` property from blocks in favor of multiple `clauses`.  Now the number of clauses a block has is directly determined by the number of entries in the `clauses` property.
 - *Model*: Add optional `open` and `close` properties to the clause objects, which can include extra code to be written when the clause is opened or closed by the formatter.
 - *Model*: Add a `quoteValues` property to the select attribute type to control if its values should be left bare in code (as with language-specific literal values like NetLogo's colors) or quoted.
-  - *API*: Export the quote options as the `NetTango.???` property.
 - *API*: Export a `NetTango.formatAttributeValue()` function that will get the same quoted code value the formatter would generate.
 - Improve the quoting of attribute values that are inserted into code, leaving number and expression type attribute values unquoted, quoting text attribute type values, and "smart quoting" select attribute type values depending on apparent type.
 

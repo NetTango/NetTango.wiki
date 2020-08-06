@@ -2,6 +2,36 @@ The NetTango core library is published to the npm directory.  It's primary user-
 
 Updates to NetTango core library and the NetTango Builder are published to [the NetLogo Web staging site](https://staging.netlogoweb.org/ntango-build) for testing before release.  If a production NetLogo Web release hasn't gone out with a new NetTango feature, you may still be able to use it (and test it) in the staging site.
 
+## Builder Next (staging)
+
+- Include NetTango up to 0.11.5.
+- Support multiple-clause blocks, like if-else-else...
+- Add a NetTango preview area to the block edit form
+- Add a wrapping procedure default block
+- Don't open block prop/param sections with 0 items by default
+- Add support for setting terminal blocks and close chain code format
+- Move the per-space recompile button to the title area
+- Make the block styles section resemble the other sections in the block edit form
+- Rounded off any UI elements with square broders, cleaned up some UI elements/colors, move the recompile button to the workspace title area, keep the rounded borders of the NetLogo tab area.
+
+## NetTango 0.11.5 (staging)
+
+- *Bugfix*: Properly set background color for caps
+- *Bugfix*: Make sure attribute buttons don't submit edit forms
+- *UI*: Round off the OK/Cancel attribute change buttons
+- *UI*: Do not default to code as clause divider text
+
+## NetTango 0.11.4
+
+- *Model*: Add a starter block chain close code format override field, `closeStarter`
+- *Model*: Let some blocks be terminal, `isTerminal`, to end chains or clauses
+- *Model*: Add an `action` field to label clauses in a chain
+- *Model*: Add a `closeClauses` field for blocks to insert after clauses
+- *Refactor/UI*: Clauses draw their dividers and uniform appearance for clause blocks
+- *Refactor/UI*: Change CSS class names for block headers to first and last
+- Replace attribute placeholders in all code format locations
+- *Bugfix*: Properly clone clauses to chain blocks
+
 ## Builder with NetLogo Web 2.7.2 release (production)
 
 - Include NetTango up to 0.11.3.

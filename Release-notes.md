@@ -2,7 +2,7 @@ The NetTango core library is published to the npm directory.  It's primary user-
 
 Updates to NetTango core library and the NetTango Builder are published to [the NetLogo Web staging site](https://staging.netlogoweb.org/ntango-build) for testing before release.  If a production NetLogo Web release hasn't gone out with a new NetTango feature, you may still be able to use it (and test it) in the staging site.
 
-## Builder Next (staging)
+## Builder with NetLogo Web 2.7.3 release (production)
 
 - Include NetTango up to 0.11.6.
 - Support multiple-clause blocks, like if-else-else...
@@ -14,7 +14,7 @@ Updates to NetTango core library and the NetTango Builder are published to [the 
 - Make the block styles section resemble the other sections in the block edit form
 - Rounded off any UI elements with square broders, cleaned up some UI elements/colors, move the recompile button to the workspace title area, keep the rounded borders of the NetLogo tab area.
 
-## NetTango 0.11.6 (staging)
+## NetTango 0.11.6 (production)
 
 - Check for NetLogo color values when updating a select attribute, and set `quoteValues` to `never-quote` if they're found.
 

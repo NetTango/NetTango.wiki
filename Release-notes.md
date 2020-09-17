@@ -2,7 +2,17 @@ The NetTango core library is published to the npm directory.  It's primary user-
 
 Updates to NetTango core library and the NetTango Builder are published to [the NetLogo Web staging site](https://staging.netlogoweb.org/ntango-build) for testing before release.  If a production NetLogo Web release hasn't gone out with a new NetTango feature, you may still be able to use it (and test it) in the staging site.
 
-## Builder with NetLogo Web 2.7.3 release (production)
+## Builder with NetLogo Web 2.8.0 release (production)
+
+- Hide the NetLogo tabs area border when no tabs are shown.
+- Add syntax highlighting for all NetLogo code areas as well as JSON definitions and custom CSS.
+- Make sure JSON definition manual changes can be undone and redone.
+
+## NetTango 0.11.6 (production)
+
+- Check for NetLogo color values when updating a select attribute, and set `quoteValues` to `never-quote` if they're found.
+
+## Builder with NetLogo Web 2.7.3 release
 
 - Include NetTango up to 0.11.6.
 - Support multiple-clause blocks, like if-else-else...
@@ -13,10 +23,6 @@ Updates to NetTango core library and the NetTango Builder are published to [the 
 - Move the per-space recompile button to the title area
 - Make the block styles section resemble the other sections in the block edit form
 - Rounded off any UI elements with square broders, cleaned up some UI elements/colors, move the recompile button to the workspace title area, keep the rounded borders of the NetLogo tab area.
-
-## NetTango 0.11.6 (production)
-
-- Check for NetLogo color values when updating a select attribute, and set `quoteValues` to `never-quote` if they're found.
 
 ## NetTango 0.11.5
 
@@ -36,7 +42,7 @@ Updates to NetTango core library and the NetTango Builder are published to [the 
 - Replace attribute placeholders in all code format locations
 - *Bugfix*: Properly clone clauses to chain blocks
 
-## Builder with NetLogo Web 2.7.2 release (production)
+## Builder with NetLogo Web 2.7.2 release
 
 - Include NetTango up to 0.11.3.
 - *Bugfix*: Properly set HTML element IDs on select attribute form elements to avoid duplicates.
@@ -53,7 +59,7 @@ Updates to NetTango core library and the NetTango Builder are published to [the 
 - Remove the darkening overlay when the option and block edit forms are active so colors from existing blocks can be chosen with a system color-picker.
 - Add a menu-item to duplicate blocks between workspaces.
 
-## NetTango 0.11.3 (production)
+## NetTango 0.11.3
 
 - *Model*: Save and restore extra definition properties that are given with the model JSON.
 - *API*: Swap [the `placement` property to be string-based](https://github.com/NetTango/NetTango/blob/master/web/blocks/block.dart#L19-L23), update the exported `NetTango.blockPlacementOptions` values.  The number-based code was never released, so no need for a version manager update here.
@@ -101,7 +107,7 @@ Updates to NetTango core library and the NetTango Builder are published to [the 
 - Unify the NetTango file operations into a *Files* menu.
 - Add support for editing the block `note` field for code tips.
 
-## NetTango 0.10.4 (production)
+## NetTango 0.10.4
 
 - *Model*: Add a `note` field for blocks to display along with the code tip hover.
 - Display a code tip hover on menu blocks in addition to program chain blocks.

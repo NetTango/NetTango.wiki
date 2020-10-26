@@ -2,6 +2,18 @@ The NetTango core library is published to the npm directory.  It's primary user-
 
 Updates to NetTango core library and the NetTango Builder are published to [the NetLogo Web staging site](https://staging.netlogoweb.org/ntango-build) for testing before release.  If a production NetLogo Web release hasn't gone out with a new NetTango feature, you may still be able to use it (and test it) in the staging site.
 
+## Builder (staging)
+
+- Update the NetTango URLs to not be abbreviated, so https://staging.netlogoweb.org/nettango-builder  A redirect is in place for the `/ntango-build` URL, and existing use of the `/ntango-play` URL should continue to work, but `/nettango-player` is the preferred spot now for hot-linking an embedded model.
+- Blocks now have **tags** that can be added to restrict their placements in a program, either to enforce the rules of the model domain or to avoid syntax errors from out-of-place blocks.  All non-starter blocks have a **Tags** section, and starter blocks and clauses have a section to set the **Allowed Tags** that can be placed in them.  The **Allowed Tags** can be locked down to all tags, any of a set list of tags, or to use the allowed tags setting of the container (only useful for clauses).   
+- Allow non-procedure blocks to be designated as terminal, meaning no blocks can be added afterwards in the chain - useful for things like `die`.
+
+## NetTango 0.12.0 (staging)
+
+- Support for context tags and allowed tags.
+- Highlight the allowed drop location for blocks based on tags and allowed tags when dragging with an arrow.
+- Do not output totally blank lines to code for empty chain/clause formats.
+
 ## Builder with NetLogo Web 2.8.0 release (production)
 
 - Hide the NetLogo tabs area border when no tabs are shown.

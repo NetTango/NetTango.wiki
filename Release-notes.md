@@ -4,23 +4,36 @@ Updates to NetTango core library and the NetTango Builder are published to [the 
 
 ## Builder (staging)
 
+- Changes to support the TypeScript conversion.
+
+## NetTango 0.13.2 (staging)
+
+- Bug fixes from the TypeScript conversion.
+- Note that version 0.13.1 was published incorrectly, so is not used.
+
+## NetTango 0.13.0
+
+- Convert the NetTango core project from Dart to TypeScript
+
+## Builder with NetLogo Web 2.8.1 release (production)
+
 - Update the NetTango URLs to not be abbreviated, so https://staging.netlogoweb.org/nettango-builder  A redirect is in place for the `/ntango-build` URL, and existing use of the `/ntango-play` URL should continue to work, but `/nettango-player` is the preferred spot now for hot-linking an embedded model.
-- Blocks now have **tags** that can be added to restrict their placements in a program, either to enforce the rules of the model domain or to avoid syntax errors from out-of-place blocks.  All non-starter blocks have a **Tags** section, and starter blocks and clauses have a section to set the **Allowed Tags** that can be placed in them.  The **Allowed Tags** can be locked down to all tags, any of a set list of tags, or to use the allowed tags setting of the container (only useful for clauses).   
+- Blocks now have **tags** that can be added to restrict their placements in a program, either to enforce the rules of the model domain or to avoid syntax errors from out-of-place blocks.  All non-starter blocks have a **Tags** section, and starter blocks and clauses have a section to set the **Allowed Tags** that can be placed in them.  The **Allowed Tags** can be locked down to all tags, any of a set list of tags, or to use the allowed tags setting of the container (only useful for clauses).
 - Allow non-procedure blocks to be designated as terminal, meaning no blocks can be added afterwards in the chain - useful for things like `die`.
 
-## NetTango 0.12.0 (staging)
+## NetTango 0.12.0 (production)
 
 - Support for context tags and allowed tags.
 - Highlight the allowed drop location for blocks based on tags and allowed tags when dragging with an arrow.
 - Do not output totally blank lines to code for empty chain/clause formats.
 
-## Builder with NetLogo Web 2.8.0 release (production)
+## Builder with NetLogo Web 2.8.0 release
 
 - Hide the NetLogo tabs area border when no tabs are shown.
 - Add syntax highlighting for all NetLogo code areas as well as JSON definitions and custom CSS.
 - Make sure JSON definition manual changes can be undone and redone.
 
-## NetTango 0.11.6 (production)
+## NetTango 0.11.6
 
 - Check for NetLogo color values when updating a select attribute, and set `quoteValues` to `never-quote` if they're found.
 

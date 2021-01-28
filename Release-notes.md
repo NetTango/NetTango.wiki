@@ -1,6 +1,6 @@
 The NetTango core library is published to the npm directory.  It's primary user-facing product is in the beta release of the NetTango Builder, that is included as [part of NetLogo Web](https://netlogoweb.org/nettango-builder).  The notes here contain information on both the core library and the builder web application.
 
-Updates to NetTango core library and the NetTango Builder are published to [the NetLogo Web staging site](https://staging.netlogoweb.org/ntango-build) for testing before release.  If a production NetLogo Web release hasn't gone out with a new NetTango feature, you may still be able to use it (and test it) in the staging site.
+Updates to NetTango core library and the NetTango Builder are published to [the NetLogo Web staging site](https://staging.netlogoweb.org/nettango-builder) for testing before release.  If a production NetLogo Web release hasn't gone out with a new NetTango feature, you may still be able to use it (and test it) in the staging site.
 
 ## Builder (staging)
 

@@ -15,7 +15,7 @@ Updates to NetTango core library and the NetTango Builder are published to [the 
 
 - Convert the NetTango core project from Dart to TypeScript
 
-## Builder with NetLogo Web 2.8.1 release (production)
+## Builder with NetLogo Web 2.8.2 release (production)
 
 - Update the NetTango URLs to not be abbreviated, so https://staging.netlogoweb.org/nettango-builder  A redirect is in place for the `/ntango-build` URL, and existing use of the `/ntango-play` URL should continue to work, but `/nettango-player` is the preferred spot now for hot-linking an embedded model.
 - Blocks now have **tags** that can be added to restrict their placements in a program, either to enforce the rules of the model domain or to avoid syntax errors from out-of-place blocks.  All non-starter blocks have a **Tags** section, and starter blocks and clauses have a section to set the **Allowed Tags** that can be placed in them.  The **Allowed Tags** can be locked down to all tags, any of a set list of tags, or to use the allowed tags setting of the container (only useful for clauses).

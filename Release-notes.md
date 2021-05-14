@@ -7,7 +7,7 @@ Updates to NetTango core library and the NetTango Builder are published to [the 
 - Updates to using the 0.14.0 NetTango core release.
 - Better handle NetTango project errors on load that also cause NetLogo code errors at the same time.
 
-## NetTango 0.14.0 (staging)
+## NetTango 0.14.0 (soon to be released staging)
 
 I switched to using the Zod library for validation and parsing of JSON data instead of the bespoke serialziation code we had.  This gives us a better strongly-typed basis for working with NetTango project data.  I made the split between block definitions and block instances more deliberate and clearer.  I also better differentiated between the NetTango project data and the NetTango UI components that render that data.
 

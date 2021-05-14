@@ -29,12 +29,11 @@ Model changes for block instances:
   - Additionally, block instance IDs will be reset when the model is updated to version 6.
 - Clause instances have their `children` field renamed `blocks` and that is the only field they retain.
 - Attribute instances retain the `type`, `value`, and `expressionValue` fields only.
-  - The `text`, `select`, `num`, and `bool` attributes will have string `value` fields.
-  - The `int` and `range` attributes will have number `value` fields.
-- Number attribute instance (`int` and `range`) used to allow strings as their `value`, but now they must be numbers.
-- Expression attribute instances can no longer have strings as their `value`, they must have an `Expression`.
+- The `text` and `select` attribute instances will have string `value` fields.
+- The `int` and `range` attribute instances will have number `value` fields.  Formerly strings were allowed.
+- The `num` and `bool` attribute instances will have `Expression` `value` fields.  Formerly strings were allowed.
 
-Finally, previously when saving a model out of NetTango many fields that had default values would be removed.  This is no longer the case and default values will still be in the saved model.  New models generated outside of NetTango can continue to omit any defaults when restoring the workspace, so you can still do things like `NetTango.restore("my-workspace-id", {})`.
+Previously when saving a model out of NetTango many fields that had default values would be removed.  This is no longer the case and default values will still be in the saved model.  New models generated outside of NetTango can continue to omit any defaults when restoring the workspace, so you can still do things like `NetTango.restore("my-workspace-id", {})`.
 
 API changes:
 

@@ -2,6 +2,46 @@ The NetTango core library is published to the npm directory.  It's primary user-
 
 Updates to NetTango core library and the NetTango Builder are published to [the NetLogo Web staging site](https://staging.netlogoweb.org/nettango-builder) for testing before release.  If a production NetLogo Web release hasn't gone out with a new NetTango feature, you may still be able to use it (and test it) in the staging site.
 
+## Builder with NetLogo Web Next (soon to be released staging)
+
+- Updates to using the 0.14.0 NetTango core release.
+- Better handle NetTango project errors on load that also cause NetLogo code errors at the same time.
+
+## NetTango 0.14.0 (staging)
+
+I switched to using the Zod library for validation and parsing of JSON data instead of the bespoke serialziation code we had.  This gives us a better strongly-typed basis for working with NetTango project data.  I made the split between block definitions and block instances more deliberate and clearer.  I also better differentiated between the NetTango project data and the NetTango UI components that render that data.
+
+As usual, on import models version 5 or less will be auto-updated to the format.  You can now see the expectations for the version 5 model [in the `types-5.ts` file](https://github.com/NetTango/NetTango/blob/master/src/types/types-5.ts), and [the new and current types in the `types.ts` file](https://github.com/NetTango/NetTango/blob/master/src/types/types.ts).  One of the benefits of the switch is the clear documentation of the format.  These types files will continue to be added and updated as the data format gains new versions.
+
+Model changes for block definitions:
+
+- Blocks that were part of the `workspace.blocks` collection are now referred to as block definitions.  They no longer have the now instance-only fields:  `instanceId` and `propertiesDisplay`.
+  - Also, `required` is renamed to `isRequired`.
+- Clauses in block definitions no longer have a `children` field, it was moved to the clause instance as `blocks`.
+- Attribute definitions no longer have the `id`, `value`, or `expressionValue` fields.
+  - Instead of having unique attribute IDs per block, attributes are now referenced simply by their index in the block's containing collection, `params` or `properties`.
+- Number attribute definitions (`int` and `range`) formerly allowed strings as their `defaultValue`, but now they must be numbers.
+
+Model changes for block instances:
+
+- Blocks that were in chains in the `workspace.program.chains` collection are now referred to as block instances.  They now only retain these fields: `instanceId`, `clauses`, `params`, `properties`, `propertiesDisplay`, with the clauses, params, and properties getting instance-specific data as well.
+  - The `definitionId` field replaces the `id` field for determining which block definition an instance was made from.
+  - Additionally, block instance IDs will be reset when the model is updated to version 6.
+- Clause instances have their `children` field renamed `blocks` and that is the only field they retain.
+- Attribute instances retain the `type`, `value`, and `expressionValue` fields only.
+  - The `text`, `select`, `num`, and `bool` attributes will have string `value` fields.
+  - The `int` and `range` attributes will have number `value` fields.
+- Number attribute instance (`int` and `range`) used to allow strings as their `value`, but now they must be numbers.
+- Expression attribute instances can no longer have strings as their `value`, they must have an `Expression`.
+
+Finally, previously when saving a model out of NetTango many fields that had default values would be removed.  This is no longer the case and default values will still be in the saved model.  New models generated outside of NetTango can continue to omit any defaults when restoring the workspace, so you can still do things like `NetTango.restore("my-workspace-id", {})`.
+
+API changes:
+
+- The `NetTango.relayCallback()` method has been removed.  It was only used internally.
+- The `NetTango.formatAttributeValue()` method signature has changed, it now takes in the block definition and instance IDs as well as a boolean `isProperty` value that indicates if an attribute is a parameter or a property on a block.
+- A `NetTango.hasWorkspace()` method has been added that takes in the container ID of a workspace and returns `true` if the workspace exists or `false` otherwise.
+
 ## Builder with NetLogo Web 2.9.0 release (production)
 
 - Centralize error reporting, properly report on a few more errors.
